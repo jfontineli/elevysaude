@@ -26,7 +26,10 @@ try {
     return context.getImageData(0, 0, 1, 1).data[3];
   });
   assert(logoAlpha < 10, `Logo sem transparência real: alpha ${logoAlpha}`);
-  assert.equal(await page.locator('.product-card').count(), 24);
+  assert.equal(await page.locator('.product-card').count(), 26);
+  assert.equal(await page.locator('.product-photo img').count(), 5);
+  const productImages = await page.locator('.product-photo img').evaluateAll(images => images.map(image => ({complete:image.complete,naturalWidth:image.naturalWidth,currentSrc:image.currentSrc})));
+  assert(productImages.every(image => image.complete && image.naturalWidth > 0), JSON.stringify(productImages));
   const whatsappLinks = await page.locator('[data-whatsapp]').evaluateAll(links => links.map(link => link.href));
   assert(whatsappLinks.length >= 5);
   assert(whatsappLinks.every(href => href.startsWith('https://wa.me/5561991416144?text=')));
@@ -36,11 +39,13 @@ try {
   assert.equal(await page.locator('[data-map]').getAttribute('href'), 'https://maps.app.goo.gl/CiePNUp7ugi96bZj9');
   const unsafeBlank = await page.locator('a[target="_blank"]').evaluateAll(links => links.filter(link => !link.rel.includes('noopener')).length);
   assert.equal(unsafeBlank, 0);
-  await page.locator('#product-search').fill('B12');
+  await page.locator('#product-search').fill('Metilcobalamina');
   assert.equal(await page.locator('.product-card').count(), 1);
   await page.locator('#product-search').fill('');
   await page.locator('[data-filter="minerais"]').click();
   assert.equal(await page.locator('.product-card').count(), 6);
+  await page.locator('[data-filter="composicao"]').click();
+  assert.equal(await page.locator('.product-card').count(), 3);
   await page.locator('[data-filter="todos"]').click();
   await page.locator('[data-select-product="b12"]').click();
   await page.locator('[data-select-product="magnesio"]').click();

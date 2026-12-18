@@ -52,8 +52,8 @@
   const visibleProducts = () => {
     const term = normalize(search.value.trim());
     return products.filter(product => {
-      const inCategory = activeFilter === 'todos' || product.category === activeFilter;
-      const searchable = normalize(`${product.name} ${product.alias} ${product.description}`);
+      const inCategory = activeFilter === 'todos' || product.category === activeFilter || product.goals?.includes(activeFilter);
+      const searchable = normalize(`${product.name} ${product.alias} ${product.description} ${product.keywords || ''}`);
       return inCategory && (!term || searchable.includes(term));
     });
   };
@@ -62,8 +62,11 @@
     const visible = visibleProducts();
     grid.innerHTML = visible.map(product => {
       const isSelected = selected.has(product.id);
+      const art = product.image
+        ? `<img src="${product.image}" alt="Ampola de ${product.name}" width="1086" height="1448" loading="lazy">`
+        : `<span class="product-mark">${product.mark}</span>${ampoule}`;
       return `<article class="product-card${isSelected ? ' selected' : ''}" data-product-id="${product.id}">
-        <div class="product-art" data-category="${product.category}"><span class="product-mark">${product.mark}</span>${ampoule}</div>
+        <div class="product-art${product.image ? ' product-photo' : ''}" data-category="${product.category}">${art}</div>
         <div class="product-body"><span class="product-category">${categoryNames[product.category]}</span><h3>${product.name}</h3><p class="product-alias">${product.alias}</p><p class="product-description">${product.description}</p><button class="product-select" type="button" data-select-product="${product.id}" aria-pressed="${isSelected}">${isSelected ? '✓ Selecionado' : '+ Selecionar'}</button></div>
       </article>`;
     }).join('');

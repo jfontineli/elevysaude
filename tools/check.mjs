@@ -19,13 +19,14 @@ vm.runInNewContext(fs.readFileSync(path.join(root, 'products.js'), 'utf8'), cont
 assert.equal(context.window.ELEVY.whatsapp, '5561991416144');
 assert.equal(context.window.ELEVY.instagramLabel, '@suplementacao_injetavel');
 assert.equal(context.window.ELEVY.maps, 'https://maps.app.goo.gl/CiePNUp7ugi96bZj9');
-assert.equal(context.window.ELEVY_PRODUCTS.length, 24);
-assert.equal(new Set(context.window.ELEVY_PRODUCTS.map(product => product.id)).size, 24, 'IDs de produtos duplicados');
+assert.equal(context.window.ELEVY_PRODUCTS.length, 26);
+assert.equal(new Set(context.window.ELEVY_PRODUCTS.map(product => product.id)).size, 26, 'IDs de produtos duplicados');
 assert(context.window.ELEVY_PRODUCTS.every(product => product.name && product.category && product.description), 'Produto incompleto');
+for (const product of context.window.ELEVY_PRODUCTS.filter(product => product.image)) assert(fs.existsSync(path.join(root, product.image)), `Imagem de produto ausente: ${product.image}`);
 for (const forbidden of [/R\$/i, /depoimento/i, /\bcura\b/i, /\bgarantid[oa]s?\b/i]) assert(!forbidden.test(html), `Conteúdo não confirmado: ${forbidden}`);
 assert(html.includes('Comprar suplementações') && html.includes('Solicitar agendamento') && html.includes('Tirar uma dúvida'));
 assert(!html.includes('O que você quer conversar sobre?'));
 assert(html.includes('Atendimento na MedGarden'));
 assert(html.includes('href="#localizacao"'));
 assert(!html.includes('assets/medgarden.webp'));
-console.log('OK: arquivos, âncoras, contatos, jornadas e catálogo com 24 produtos confirmados.');
+console.log('OK: arquivos, âncoras, contatos, jornadas e catálogo com 26 produtos confirmados.');

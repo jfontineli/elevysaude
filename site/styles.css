@@ -83,3 +83,7 @@ footer{padding-top:38px}
   .footer-main{grid-template-columns:1fr;padding-bottom:28px}
   .footer-main>img{width:130px}
 }
+
+/* Fotos reais dos produtos */
+.product-art.product-photo{height:150px;padding:0;overflow:hidden;background:#fff}
+.product-photo img{width:100%;height:100%;display:block;object-fit:cover;object-position:center}
